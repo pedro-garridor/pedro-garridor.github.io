@@ -1,0 +1,65 @@
+- id: cs-engineering
+  startYear: 2023
+  period: 2023 - present
+  title: Computer Science Engineering
+  organization: Universidad de Murcia
+  location: Murcia, Spain
+  description: "CS Major - specialization in Computing"
+  highlights:
+    - Programming paradigms, object-oriented programming, software design and development.
+    - Algorithm design, computational complexity, formal languages and computational models.
+    - Database design, information modelling and data processing.
+    - Intelligent systems, machine learning, AI programming and knowledge representation.
+    - Operating systems, computer architecture, concurrent and distributed programming, and networking.
+    - Discrete mathematics, calculus, probability, statistics and logical foundations.
+    # - Image processing, computer vision and computer graphics.
+  stack: [C/C++, Java, Python, Haskell, Bash, Assembly, Maven, Jupyter, SQL]
+
+- id: phd
+  startYear: 2020
+  period: 2020 - 2025
+  title: PhD in Biomedicine
+  organization: Universidad de Murcia
+  location: Murcia, Spain
+  description: "PhD in Biomedicine and Bioinformatics"
+  highlights:
+    - Extraordinary PhD Award.
+    - Design and maintenance of scalable data processing pipelines.
+    - Building and deployment of containerized workflows for data analysis (HPC).
+    - Development of predictive tools and statistical analyses.
+    - Involvement on 10+ collaborative national and international projects.
+    - Creation of insightful reports for different target audiences.
+    - Experience with multidisciplinary teams.
+  stack: [Python, R, Bash, Docker, Apptainer, Snakemake, Nextflow, SLURM, Linux]
+
+- id: bioinformatics
+  startYear: 2019
+  period: 2019 - 2020
+  title: Master Degree in Bioinformatics
+  organization: Universidad de Murcia
+  location: Murcia, Spain
+  description: "MSc. in Bioinformatics"
+  highlights:
+    - Biostatistics, statistical modelling and analysis of complex biological datasets.
+    - Machine learning methods and their application to biological data analysis and predictive modelling.
+    - Cloud infrastructure, distributed computing and high-performance computing environments.
+    - Data integration, semantic data exploitation and management of large-scale biological datasets.
+    - Analysis of omics data, biological networks, systems biology and molecular modelling.
+    - Development and use of computational tools and systems for biological data processing and analysis.
+  stack: [Python, R, Bioconductor, Bash, Linux, SQL, HPC]
+
+- id: biochemistry
+  startYear: 2015
+  period: 2015 - 2019
+  title: Bachelor Degree in Biochemistry
+  organization: Universidad de Murcia
+  location: Murcia, Spain
+  description: "Major in Biochemistry"
+  highlights:
+    - Cell biology, molecular biology, genetics and the mechanisms underlying biological processes.
+    - Protein structure and function, enzymatic activity, metabolic pathways and their regulation.
+    - DNA and protein sequence analysis, biological databases and computational approaches to molecular biology.
+    - Spectroscopy, instrumental analysis and experimental techniques for generating and characterising biological data.
+    - Molecular interactions, metabolic networks and the integration of biological processes.
+    - Clinical biochemistry, molecular pathology, pharmacology and human molecular genetics.
+  stack: [NCBI, UniProt, PDB, BLAST, Maxima]

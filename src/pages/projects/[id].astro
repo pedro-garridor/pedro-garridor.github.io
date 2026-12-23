@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { id: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const { title, year, role, stack, links, summary } = project.data;
+const { Content } = await render(project);
+---
+
+<Layout title={`${title} · Pedro Garrido`} description={summary}>
+  <main class="container">
+    <header class="page-header">
+      <p class="label"><a href="/projects">← projects</a></p>
+      <h1 class="detail-title">{title}</h1>
+      <p class="label">
+        <span class="prompt">{year}</span>{role && ` · ${role}`} · {stack.join(' · ')}
+      </p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {links && (
+      <p class="links">
+        {links.map((l) => <a href={l.href}>{l.label} →</a>)}
+      </p>
+    )}
+  </main>
+</Layout>
+
+<style>
+  .detail-title {
+    margin: 1.5rem 0 0.75rem;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    line-height: 1.15;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 2.5rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+</style>

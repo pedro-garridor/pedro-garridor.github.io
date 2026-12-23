@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Publication from '../../components/Publication.astro';
+
+const publications = (await getCollection('publications')).sort(
+  (a, b) => b.data.year - a.data.year
+);
+---
+
+<Layout title="Publications · pedro-garridor">
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title"><span class="prompt">~/</span>publications<span class="cursor" aria-hidden="true"></span></h1>
+      <p>Articles, papers and other technical content I've contributed to.</p>
+    </header>
+
+    <ol>
+      {publications.map((p) => (
+        <Publication {...p.data} href={`/publications/${p.id}`} />
+      ))}
+    </ol>
+  </main>
+</Layout>
+
+<style>
+  ol { margin: 0; padding: 0; list-style: none; }
+</style>

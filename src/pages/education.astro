@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Timeline from '../components/Timeline.astro';
+
+const entries = (await getCollection('education')).sort(
+  (a, b) => b.data.startYear - a.data.startYear
+);
+---
+
+<Layout title="Education · pedro-garridor">
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title"><span class="prompt">~/</span>education<span class="cursor" aria-hidden="true"></span></h1>
+      <p>My qualifications, certifications and technical training.</p>
+    </header>
+
+    <ol>
+      {entries.map((e) => <Timeline {...e.data} />)}
+    </ol>
+  </main>
+</Layout>
+
+<style>
+  ol { margin: 0; padding: 0; list-style: none; }
+</style>

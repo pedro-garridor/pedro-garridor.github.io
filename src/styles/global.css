@@ -1,0 +1,169 @@
+:root {
+    --bg: #f7faf8;
+    --text: #14231c;
+    --text-muted: #4b5f55;
+    --line: #d6e3dc;
+    --accent: #0369a1;
+    --font-text: 'Inter Variable', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0a0f0d;
+        --text: #ecf3ef;
+        --text-muted: #93a79c;
+        --line: #2b3d33;
+        --accent: #38bdf8;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-text);
+    line-height: 1.65;
+}
+
+a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+.cursor {
+    display: inline-block;
+    width: 0.55ch;
+    height: 0.9em;
+    margin-left: 0.2em;
+    vertical-align: -0.05em;
+    background: var(--accent);
+    animation: blink 1.1s steps(20) infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* Must come after .cursor so it wins */
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+  }
+
+/* Shared wrapper for every page */
+.container {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Terminal-style label, reusable */
+.label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.prompt {
+    color: var(--accent);
+}
+
+/* Header of inner pages */
+.page-header {
+    padding: 4rem 0 2.5rem;
+}
+
+.page-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.page-header p:last-child {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* Text generated from Markdown (scoped styles can't reach it) */
+.prose {
+    max-width: 38rem;
+    padding-bottom: 1rem;
+}
+.prose h2 {
+    margin: 2.5rem 0 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+.prose p,
+.prose ul,
+.prose ol {
+    margin: 0 0 1rem;
+}
+.prose ul,
+.prose ol {
+    padding-left: 1.2rem;
+}
+.prose li {
+    margin-bottom: 0.4rem;
+}
+.prose code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+.prose pre {
+    overflow-x: auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+}
+
+/* Dot grid fading towards the edges */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--line) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at 30% 30%, black 30%, transparent 70%);
+}
+
+/* Figures inside Markdown */
+.prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+}
+
+/* Paragraph that holds only an image */
+.prose p:has(> img:only-child) {
+    margin: 2rem 0 0.5rem;
+}
+
+/* Caption: an emphasised paragraph right after the image */
+.prose p:has(> img:only-child) + p > em:only-child {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-style: normal;
+    color: var(--text-muted);
+}

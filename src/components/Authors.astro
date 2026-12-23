@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  authors: CollectionEntry<'publications'>['data']['authors'];
+}
+
+const { authors } = Astro.props;
+
+// Normalize: everything becomes { name, me }
+const list = authors.map((a) =>
+  typeof a === 'string' ? { name: a, me: false } : a
+);
+---
+
+<p class="authors">
+  {list.map((a, i) => (
+    <>
+      {a.me ? <strong>{a.name}</strong> : a.name}{i < list.length - 1 && ', '}
+    </>
+  ))}
+</p>
+
+<style>
+  .authors {
+    margin: 0 0 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .authors strong {
+    color: var(--text);
+  }
+</style>

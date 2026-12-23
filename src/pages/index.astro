@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+
+<Layout title="pedro-garridor · Data Engineer">
+  <main class="container hero">
+    <p class="label"><span class="prompt">~/portfolio $</span> data engineer</p>
+    <h1>Turning raw data into meaningful insights<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="description">
+      Computer Science Engineer with experience in biomedicine.
+    </p>
+    <p class="description">Pipelines · Analysis · Visualization</p>
+    <SocialLinks />
+  </main>
+</Layout>
+
+<style>
+  .hero {
+    max-width: 42rem;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+  }
+</style>

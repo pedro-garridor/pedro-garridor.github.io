@@ -1,0 +1,71 @@
+---
+interface Props {
+  period: string;
+  title: string;
+  organization: string;
+  location?: string;
+  description?: string;
+  highlights?: string[];
+  stack?: string[];
+}
+
+const { period, title, organization, location, description, highlights, stack } = Astro.props;
+---
+
+<li class="entry">
+  <div class="meta">
+    <p class="period">{period}</p>
+    {location && <p>{location}</p>}
+  </div>
+
+  <div class="body">
+    <h2>{title}</h2>
+    <p class="org">{organization}</p>
+    {description && <p>{description}</p>}
+    {highlights && (
+      <ul class="highlights">
+        {highlights.map((h) => <li>{h}</li>)}
+      </ul>
+    )}
+    {stack && <p class="stack">{stack.join(' · ')}</p>}
+  </div>
+</li>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .meta p { margin: 0 0 0.25rem; }
+  .period { color: var(--accent); }
+  h2 { margin: 0 0 0.25rem; font-size: 1.25rem; line-height: 1.3; }
+  .org { margin: 0 0 1rem; color: var(--text-muted); }
+  .body p { max-width: 38rem; }
+  .body > p:not(.org):not(.stack) { margin: 0 0 1rem; }
+  .highlights {
+    max-width: 38rem;
+    margin: 0 0 1rem;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+  }
+  .highlights li { margin-bottom: 0.4rem; }
+  .stack {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 40rem) {
+    .entry { grid-template-columns: 1fr; gap: 0.75rem; }
+    .meta { display: flex; gap: 1rem; }
+  }
+</style>

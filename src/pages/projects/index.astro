@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Project from '../../components/Project.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.year - a.data.year
+);
+---
+
+<Layout title="Projects · pedro-garridor">
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title"><span class="prompt">~/</span>projects<span class="cursor" aria-hidden="true"></span></h1>
+      <p>A selection of projects I've worked on, exploring different technologies and solving real-world problems.</p>
+    </header>
+
+    {projects.map((p) => (
+      <Project {...p.data} href={`/projects/${p.id}`} />
+    ))}
+  </main>
+</Layout>

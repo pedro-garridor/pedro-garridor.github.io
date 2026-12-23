@@ -1,0 +1,37 @@
+---
+import { Icon } from 'astro-icon/components';
+import { socials } from '../data/socials';
+---
+
+<ul class="socials">
+  {socials.map((s) => (
+    <li>
+      <a href={s.href} aria-label={s.name} title={s.name} target="_blank" rel="noopener me">
+        <Icon name={s.icon} aria-hidden="true" />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-flex;
+    color: var(--accent);
+    transition: color 0.2s;
+  }
+  a:hover {
+    color: var(--text);
+  }
+  a :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+</style>

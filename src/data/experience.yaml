@@ -1,0 +1,41 @@
+- id: ciberer
+  startYear: 2022
+  period: 2020 - 2025
+  title: Data Engineer / Researcher
+  organization: Centro de Investigación Biomédica en Red (CIBERER)
+  location: Murcia, Spain
+  description: Spanish Rare Diseases Research Network
+  highlights:
+    - Design and maintenance of scalable data processing pipelines.
+    - Building and deployment of containerized workflows for data analysis (HPC).
+    - Development of predictive tools and statistical analyses.
+    - Involvement on 10+ collaborative national and international projects.
+    - Creation of insightful reports for different target audiences.
+    - Experience with multidisciplinary teams.
+  stack: [Python, R, Bash, Docker, Apptainer, Snakemake, Nextflow, SLURM, Linux]
+
+- id: ugent
+  startYear: 2021
+  period: Jan - May 2024
+  title: Data Engineer / Visiting Researcher
+  organization: Universiteit Gent
+  location: Ghent, Belgium
+  description: Faculteit Bio-ingenieurswetenschappen
+  highlights:
+    - Development of modular pipelines for automated and reproducible biological data analysis, ready to run in both local settings and HPC clusters.
+    - Easier, standardized and reproducible  processing of Nanopore data.
+    - Design suitable for small workstations and computing clusters.
+    - Direct application on real-life biomedical projects.
+  stack: [Snakemake, R, SLURM, HPC]
+
+- id: sms
+  startYear: 2020
+  period: Jan - Jul 2020
+  title: Data Analyst / Internship
+  organization: Servicio Murciano de Salud
+  location: Murcia, Spain
+  description: Murcia Health Service
+  highlights:
+    - Implementation of data analysis strategies for biomedical research.
+    - Assistance in ETL processes and structured data preparation for research.
+  stack: [Python, R, Bash, Linux]

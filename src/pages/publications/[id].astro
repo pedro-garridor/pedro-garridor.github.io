@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Authors from '../../components/Authors.astro';
+
+export async function getStaticPaths() {
+  const publications = await getCollection('publications');
+  return publications.map((p) => ({ params: { id: p.id }, props: { pub: p } }));
+}
+
+const { pub } = Astro.props;
+const { title, year, type, authors, venue, doi, bibtex } = pub.data;
+const { Content } = await render(pub);
+---
+
+<Layout title={`${title} · Pedro Garrido`} description={`${type} (${year}) · ${venue}`}>
+  <main class="container">
+    <header class="page-header">
+      <p class="label"><a href="/publications">← publications</a></p>
+      <h1 class="detail-title">{title}</h1>
+      <Authors authors={authors} />
+      <p class="label">
+        <span class="prompt">{year}</span> · {type} · {venue}
+      </p>
+    </header>
+
+    <h2 class="subheading">abstract</h2>
+    <div class="prose">
+      <Content />
+    </div>
+
+    {(doi || bibtex) && (
+      <div class="extras">
+        {doi && <a class="link" href={doi}>DOI →</a>}
+        {bibtex && (
+          <details class="bibtex">
+            <summary>BibTeX</summary>
+            <pre><code set:text={bibtex}></code></pre>
+          </details>
+        )}
+      </div>
+    )}
+  </main>
+</Layout>
+
+<style>
+  .detail-title {
+    margin: 1.5rem 0 1rem;
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    line-height: 1.2;
+  }
+  .subheading {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+  .extras {
+    max-width: 38rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+  .link { text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .bibtex { margin-top: 1rem; font-size: 0.8rem; }
+  .bibtex summary {
+    cursor: pointer;
+    width: fit-content;
+    color: var(--accent);
+  }
+  .bibtex pre {
+    margin: 0.75rem 0 0;
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    color: var(--text-muted);
+  }
+</style>
