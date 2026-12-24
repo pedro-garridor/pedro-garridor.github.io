@@ -4,6 +4,6 @@ import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://pedro-garridor.github.io/',
+    site: 'https://pedro-garridor.github.io',
     integrations: [icon()],
 });
